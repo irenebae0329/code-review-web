@@ -1,7 +1,8 @@
 import prisma from "@/lib/prisma";
 import type { CodeReviewResult } from "@prisma/client";
 import dayjs from "dayjs";
-
+import utc from 'dayjs/plugin/utc'
+dayjs.extend(utc)
 export type CodeReviewResultsGroupByDay = {
   day: string; // YYYY-MM-DD
   records: CodeReviewResult[];
@@ -19,7 +20,7 @@ export async function getCodeReviewResultsByRepoGroupedByDay(repo: string): Prom
   const rows = await getCodeReviewResultsByRepo(repo);
   const map = new Map<string, CodeReviewResult[]>();
   for (const row of rows) {
-    const key = row.created_at ? dayjs(row.created_at).format("YYYY-MM-DD") : "unknown";
+    const key = row.created_at ? dayjs(row.created_at).utc().format("YYYY-MM-DD") : "unknown";
     const list = map.get(key) || [];
     list.push(row);
     map.set(key, list);

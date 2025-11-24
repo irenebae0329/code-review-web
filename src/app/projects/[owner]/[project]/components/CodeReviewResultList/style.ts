@@ -26,10 +26,12 @@ const useCodeReviewResultListStyles = createStyles(({ css, token }) => ({
     border-color: ${token.colorError} !important;
     color: ${token.colorError} !important;
     display: inline-flex;
-    font-size: 0.75rem;
+    font-size:${token.fontSize}px;
     font-weight: 500;
     line-height: 1;
+    padding: 0px ${token.paddingXXS}px;
     white-space: nowrap;
+    height:${token.sizeLG}px;
   `,
   buttonSafe: css`
     align-items: center;
@@ -40,12 +42,14 @@ const useCodeReviewResultListStyles = createStyles(({ css, token }) => ({
     border-color: #1f883d !important;
     color: #1f883d !important;
     display: inline-flex;
-    font-size: 0.75rem;
+    font-size:${token.fontSize}px;
     font-weight: 500;
     line-height: 1;
+    padding: 0px ${token.paddingXXS}px;
     white-space: nowrap;
+    height:${token.sizeLG}px;
   `,
-  
+
 }));
 
 export default useCodeReviewResultListStyles;

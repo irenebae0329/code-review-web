@@ -42,3 +42,5 @@ next-env.d.ts
 #忽略构建产物
 /deploy
 *.zip
+
+/dist

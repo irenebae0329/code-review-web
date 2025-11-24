@@ -1,12 +1,12 @@
 import { Project } from "@/types/project";
-import ProjectCardList from "./ProjectCardList";
-import ProjectCardListLoading from "./ProjectCardListLoading";
+import ProjectCardList from "./components/ProjectCardList";
+import ProjectCardListLoading from "./components/ProjectCardListLoading";
 import Title from "antd/es/typography/Title";
 import { Result } from "antd";
 import { fetchProjectsWithConfigStatus } from "@/lib/github";
 
 export default async function Home() {
-  try{
+  try {
     const projects: Project[] = await fetchProjectsWithConfigStatus();
     return (
       <div className="font-sans flex justify-center min-h-screen">

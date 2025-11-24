@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Card, Flex, Tooltip, Typography, Tag,App, Space} from "antd";
+import { Card, Flex, Tooltip, Typography, Tag, App, Space } from "antd";
 import type { Project } from "@/types/project";
 import dayjs from "dayjs";
 import { useRouter } from "next/navigation";
@@ -19,7 +19,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const { styles } = useProjectCardStyles({ hasConfiged: project.hasConfiged ?? false });
 
 
-  const { modal,message } = App.useApp();
+  const { modal, message } = App.useApp();
   const handleCardClick = () => {
     if (project.hasConfiged) {
       router.push(`/projects/${project.owner}/${project.id}`);
@@ -27,7 +27,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     }
     modal.info({
       title: "添加项目",
-      content: (()=>{
+      content: (() => {
         return (
           <Space direction="vertical">
             <Typography.Text type="secondary">
@@ -37,7 +37,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               <Typography.Text type="secondary">
                 {`api url: ${WEBHOOK_URL}`}
               </Typography.Text>
-              <CopyOutlined onClick={()=>{
+              <CopyOutlined onClick={() => {
                 navigator.clipboard.writeText(WEBHOOK_URL);
                 message.success(`copied`);
               }} />
@@ -45,7 +45,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </Space>
         )
       })(),
-      okText: "配置 Webhook",
+      okText: "去配置 Webhook",
       cancelText: "取消",
       icon: <InfoCircleOutlined className={styles.icon} />,
       onOk: () => {
@@ -55,7 +55,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         return false;
       }
     })
-    
+
   };
   return (
     <Card
@@ -111,7 +111,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     >
       <Flex vertical gap={8} justify='space-between' className={styles.content}>
         <Typography.Paragraph className={styles.description}>
-            {project.description || "暂无描述"}
+          {project.description || "暂无描述"}
         </Typography.Paragraph>
         <Typography.Text type="secondary">
           最近更新：{dayjs(project.updatedAt).format("YYYY-MM-DD HH:mm")}
