@@ -6,8 +6,9 @@ import prisma from "@/lib/prisma";
 export async function GET() {
   // 根据用户github sso信息，获取用户帐号下的所有仓库
   // 本路由需要鉴权，读取 token 后访问 GitHub API
-  try{
+  try {
     const projects: Project[] = await fetchGitHubProjects();
+    console.log("projects", projects);
 
     // 查询数据库中已存在配置的仓库列表（code_review_results.repo 不为空）
     const rows = await prisma.codeReviewResult.findMany({
